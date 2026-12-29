@@ -2,6 +2,8 @@
 
 Ask questions about company policy documents and get answers built **only** from retrieved passages, with citations — no API key and no invented text.
 
+
+
 ![Tests](https://github.com/harshithyarramreddy25-afk/enterprise-rag-demo/actions/workflows/tests.yml/badge.svg)
 
 ## What it does
@@ -57,3 +59,4 @@ pytest -q
 ## Learning notes
 
 See [LEARNING.md](LEARNING.md) for a walkthrough of how the code works and how to extend it.
+This demo deliberately uses no LLM, LangChain or FAISS: retrieval and answer assembly are plain Python (TF-IDF + cosine similarity), so every answer is extractive and traceable to a cited passage.
