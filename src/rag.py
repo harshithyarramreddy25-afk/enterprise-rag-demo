@@ -105,7 +105,7 @@ class TfidfIndex:
 
 
 def answer_question(index: TfidfIndex, question: str, top_k: int = 3,
-                    min_score: float = 0.05) -> dict:
+                    min_score: float = 0.15)-> dict:
     """Return an extractive answer built only from retrieved chunks.
 
     If nothing relevant is retrieved, the system says so instead of
@@ -128,7 +128,7 @@ def answer_question(index: TfidfIndex, question: str, top_k: int = 3,
             key=lambda s: len(query_terms & set(tokenize(s))),
             reverse=True,
         )
-        for sentence in ranked[:2]:
+        for sentence in ranked[:3]:
             if len(query_terms & set(tokenize(sentence))) > 0:
                 picked.append(f"{sentence} {result.chunk.citation}")
 
