@@ -12,7 +12,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 
-TOKEN_RE = re.compile(r"[a-z0-9]+")
+TOKEN_RE = re.compile(r"[^\W_]+")
 SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
 
 STOPWORDS = {
